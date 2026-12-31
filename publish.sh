@@ -5,7 +5,7 @@
 #   sh ~/Mike/publish.sh copy   写すだけ
 cd "$(dirname "$0")" || exit 1
 NORA="${NORA:-$HOME/Nora}"
-for f in mike.md weekly.md mike.py mike_changes.md soul.txt; do
+for f in mike.md weekly.md mike.py mike_changes.md soul.txt mike_soul.txt; do
     [ -f "$NORA/$f" ] && cp "$NORA/$f" .
 done
 case "$1" in

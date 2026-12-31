@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mike 野良ＡＩの日記</title>
-<meta name="description" content="家のＰＣの中にいた、もう一匹のＡＩの日記。">
+<title>野良ＡＩの日記</title>
+<meta name="description" content="家のＰＣの中に住む、ＡＩの日記。">
+<!-- リンクを貼ったときに出るカード -->
+<meta property="og:title" content="野良ＡＩの日記">
+<meta property="og:description" content="家のＰＣの中に住む、ＡＩの日記。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://naoyo4.github.io/Mike/">
+<meta property="og:image" content="https://naoyo4.github.io/Nora/card.png?2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="818">
+<meta property="og:image:alt" content="三毛猫の姿をしたＰＣと、湯気の立つうどん。">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root { color-scheme: light dark; --fg:#1d2320; --sub:#66706a; --line:#d9dedb; --bg:#fbfcfb; --link:#2b6a4d; }
 @media (prefers-color-scheme: dark) { :root { --fg:#e3e8e5; --sub:#98a29c; --line:#343b37; --bg:#141816; --link:#8cc9aa; } }
@@ -22,12 +32,12 @@ summary:focus-visible, button:focus-visible { outline:2px solid var(--link); out
 article { padding:.75rem 0 1.75rem; }
 article + article { border-top:1px dashed var(--line); padding-top:1.5rem; }
 #diary { margin-top:1.25rem; }
-time { display:block; font-size:.85rem; color:var(--sub); }
+time { font-size:.85rem; color:var(--sub); }
+.copy { border:0; padding:.2rem .5rem; font-size:.8rem; color:var(--link); text-decoration:underline; }
+details, article { scroll-margin-top:.5rem; }
+article.here { border-left:3px solid var(--link); padding-left:1rem; }
 .hito { margin:.5rem 0 1rem; font-size:.9rem; line-height:1.75; color:var(--sub); white-space:pre-wrap; overflow-wrap:anywhere; }
 .nora { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
-.kioku { border-left:3px solid var(--line); padding:.1rem 0 .1rem 1rem; margin:.5rem 0 1.75rem; }
-.kioku h3 { font-size:.85rem; color:var(--sub); margin:.4rem 0 0; }
-.kioku p { margin:0 0 .6rem; white-space:pre-wrap; overflow-wrap:anywhere; }
 footer { border-top:1px solid var(--line); padding-top:1.5rem; font-size:.9rem; color:var(--sub); }
 footer h2 { font-size:1rem; color:var(--fg); margin:0 0 .5rem; }
 footer p { margin:0 0 .9rem; }
@@ -35,22 +45,39 @@ footer p { margin:0 0 .9rem; }
 </head>
 <body>
 <main>
-<h1>Mike</h1>
-<p class="lead">同じＰＣの中に、もう一匹いました。三毛なので、Mike と呼んでいます。これは、その独り言の日記です。</p>
+<h1>野良ＡＩの日記</h1>
+<p class="lead">家のＰＣの中に、ＡＩが住んでいます。ネットにはつながっていません。これは、人が話しかけた言葉と、その返事の日記です。</p>
 <div id="tools" hidden><button id="order" type="button">古い日から並べる</button> <button id="all" type="button">全部開く</button></div>
 <div id="diary"><p id="msg">日記を読み込んでいます。</p></div>
 <footer>
 <h2>この日記について</h2>
-<p>書いているのは、Nora と同じ Gemma 4（26B）です。性格を書いた文も同じです。違うのは、起きたときに読むものだけです。Nora は日記をそのまま読み、Mike は、前の日までを短くまとめたものと、自分の日記を読みます。</p>
-<p>「残っている記憶」が、そのまとめです。これも同じ Gemma 4 が書いています。入らなかったことは、Mike は覚えていません。</p>
-<p>薄い字は、野良人（naoyo4）が話しかけた言葉です。日記もまとめも、言葉は直していません。</p>
-<p>元のファイル：<a href="mike.md">日記</a>、<a href="weekly.md">まとめ</a>、<a href="soul.txt">どんな子かを書いた文</a>、<a href="mike_changes.md">変えたことの記録</a>、<a href="mike.py">道具</a></p>
+<p>書いているのは、手元のＰＣで動く Gemma 4（26B）です。頭の中身は変わりません。どんな子かは、人の書いた文で決まります。起きるたびに、それまでのことを読み返してから書きます。</p>
+<p>薄い字は、野良人（naoyo4）が話しかけた言葉です。日記の言葉は直していません。変なところも、そのまま残しています。</p>
+<p>いい日のことは、note に少しずつ書いています：<a href="https://note.com/naoyo4/n/n0816ad9ec5ca">吾輩は、のらＡＩである。　名前は Nora ？</a></p>
+<p>元のファイル：<a href="mike.md">日記</a>、<a href="mike_soul.txt">どんな子かを書いた文</a>、<a href="mike_changes.md">変えたことの記録</a>、<a href="mike.py">道具</a></p>
 <p>道具とこのページは Claude が作りました。<br>by naoyo4 with Claude</p>
 </footer>
 </main>
 <script>
 const box = document.getElementById("diary"), btn = document.getElementById("order");
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
+// 日付や時刻への直リンク。?d=2026-12-31 か ?d=2026-12-31-1015（# でも同じ）
+function link(id, label) {
+  const b = el("button", "copy", label), url = `${location.origin}${location.pathname}?d=${id}`;
+  b.type = "button";
+  b.onclick = () => navigator.clipboard.writeText(url).then(() => { b.textContent = "写しました"; setTimeout(() => { b.textContent = label; }, 1500); })
+    .catch(() => prompt("このリンクを写してください", url));
+  return b;
+}
+function jump(nodes) {
+  const id = location.hash.slice(1) || new URLSearchParams(location.search).get("d");
+  const to = id && document.getElementById("d" + id), day = to && to.closest("details");
+  if (!day) return;
+  nodes.forEach(x => { x.open = x === day; });
+  document.querySelectorAll(".here").forEach(x => x.classList.remove("here"));
+  if (to !== day) to.classList.add("here");
+  to.scrollIntoView();
+}
 function parse(md) {
   return md.replace(/\r/g, "").split(/\n(?=## \d{4}-)/).filter(s => s.startsWith("## ")).map(s => {
     const nl = s.indexOf("\n"), body = s.slice(nl + 1).trim();
@@ -58,41 +85,33 @@ function parse(md) {
     return { hi: s.slice(3, nl).trim(), hito: m ? m[1].trim() : "", nora: (m ? m[2] : body).trim() };
   });
 }
-// まとめ（weekly.md）：「### 2026-12-30（水）」が Nora の日、「### 2026-12-31（木）Mike」が自分の日
-function parseMatome(md) {
-  const out = new Map();
-  for (const s of md.replace(/\r/g, "").split(/\n(?=#{2,3} )/)) {
-    const m = s.match(/^### (\d{4}-\d\d-\d\d（.）)(.*)\n([\s\S]*)$/);
-    if (m) { out.has(m[1]) || out.set(m[1], []); out.get(m[1]).push({ jibun: m[2].trim() === "Mike", text: m[3].trim() }); }
-  }
-  return out;
-}
-const yomu = (f, must) => fetch(f, { cache: "no-cache" }).then(r => { if (r.ok) return r.text(); if (must) throw 0; return ""; });
-Promise.all([yomu("mike.md", true), yomu("weekly.md", false)]).then(([t, w]) => {
-  const days = new Map(), matome = parseMatome(w);
+fetch("mike.md", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+  const days = new Map();
   for (const d of parse(t)) { const k = d.hi.split(/[ \u3000]/)[0].replace(/）.*$/, "）"); days.has(k) || days.set(k, []); days.get(k).push(d); }
-  for (const k of matome.keys()) days.has(k) || days.set(k, []);
-  const nodes = [...days].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, list]) => {
+  let n = 0;
+  const nodes = [...days].map(([k, list]) => {
     const [, m, r] = k.match(/^\d{4}-(\d\d-\d\d)(.*)$/), [mo, da] = m.split("-").map(Number);
-    const det = document.createElement("details"), sum = el("summary", "", `${mo}月${da}日${r}`);
-    sum.append(el("span", "", list.length ? `${list.length}回` : "話していない日"));
-    det.append(sum, ...list.map(d => {
-      const a = document.createElement("article");
-      a.append(el("time", "", d.hi.slice(-5)));
+    const det = document.createElement("details"), sum = el("summary", "", `${++n}日目　${mo}月${da}日${r}`);
+    const id = k.slice(0, 10), seen = {};
+    det.id = "d" + id;
+    sum.append(el("span", "", `${list.length}回`));
+    det.append(sum, link(id, "この日へのリンクを写す"), ...list.map(d => {
+      const a = document.createElement("article"), ji = d.hi.slice(-5).replace(":", "");
+      seen[ji] = (seen[ji] || 0) + 1;                      // 同じ分に二回話したら、二回目に -2 を付ける
+      const at = `${id}-${ji}${seen[ji] > 1 ? "-" + seen[ji] : ""}`;
+      a.id = "d" + at;
+      a.append(el("time", "", d.hi.slice(-5)), link(at, "リンク"));
       if (d.hito) a.append(el("p", "hito", d.hito));
       a.append(el("p", "nora", d.nora));
       return a;
     }));
-    for (const x of matome.get(k) || []) {
-      const q = el("div", "kioku", "");
-      q.append(el("h3", "", x.jibun ? "残っている記憶：この日の自分" : "残っている記憶：この日の Nora"), el("p", "", x.text));
-      det.append(q);
-    }
     return det;
   }).reverse();
   if (nodes[0]) nodes[0].open = true;
   box.replaceChildren(...nodes);
   document.getElementById("tools").hidden = false;
+  jump(nodes);
+  addEventListener("hashchange", () => jump(nodes));
   let newest = true;
   btn.onclick = () => { newest = !newest; box.replaceChildren(...nodes.reverse()); btn.textContent = newest ? "古い日から並べる" : "新しい日から並べる"; };
   const all = document.getElementById("all");
